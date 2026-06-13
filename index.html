@@ -18,10 +18,10 @@ nav{
     top:0;
     width:100%;
     background:rgba(0,0,0,0.75);
-    padding:10px 20px;
-    display:flex;
-    justify-content:space-between;
+    padding:12px 20px;
     backdrop-filter:blur(10px);
+    z-index:10;
+    text-align:center;
 }
 
 .hero{
@@ -44,9 +44,14 @@ nav{
 .section{padding:70px 20px;}
 .container{width:90%;margin:auto;}
 
+h2{
+    margin-bottom:20px;
+    color:#22c55e;
+}
+
 .grid{
     display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
     gap:15px;
 }
 
@@ -54,40 +59,23 @@ nav{
     background:rgba(255,255,255,0.08);
     padding:15px;
     border-radius:15px;
+    transition:0.3s;
 }
 
-button{
-    width:100%;
-    padding:10px;
-    border:none;
-    border-radius:10px;
-    background:#22c55e;
-    color:white;
+.card:hover{
+    transform:scale(1.03);
+    background:rgba(255,255,255,0.12);
 }
 
-input,select{
-    width:100%;
-    padding:10px;
-    margin:5px 0;
-    border-radius:8px;
-    border:none;
+.card h3{
+    color:#fff;
+    margin-bottom:8px;
 }
 
-.invoice{
-    background:rgba(255,255,255,0.05);
-    padding:10px;
-    border-radius:10px;
-}
-
-.whatsapp{
-    position:fixed;
-    bottom:20px;
-    left:20px;
-    background:#25D366;
-    padding:12px;
-    border-radius:50px;
-    text-decoration:none;
-    color:white;
+.card p{
+    color:#cbd5e1;
+    font-size:14px;
+    line-height:1.6;
 }
 
 footer{
@@ -101,177 +89,255 @@ footer{
 <body>
 
 <nav>
-<div><b>شركة القائد للأعلاف</b></div>
+<b>شركة القائد للأعلاف</b>
 </nav>
 
 <div class="hero">
 <h1>شركة القائد للأعلاف</h1>
-<p>جودة عالية + أسعار ثابتة</p>
+<p>أعلاف دواجن متكاملة بجودة عالية لجميع المراحل</p>
 </div>
 
+<!-- 🐣 بادئ -->
 <div class="section container">
-
-<h2>المنتجات</h2>
+<h2>🐣 أعلاف البادئ (Starter)</h2>
 
 <div class="grid">
 
-<!-- دواجن -->
 <div class="card">
-<h3>علف بادي (دواجن)</h3>
-<p>24000 جنيه / طن</p>
-<button onclick="add('علف بادي',24000)">إضافة</button>
+<h3>بادئ ناعم عالي البروتين</h3>
+<p>يستخدم من عمر يوم حتى 14 يوم، يساعد على بناء الجسم وتقوية المناعة ونمو الكتكوت بشكل صحي وسريع.</p>
 </div>
 
 <div class="card">
-<h3>علف نامي (دواجن)</h3>
-<p>23800 جنيه / طن</p>
-<button onclick="add('علف نامي',23800)">إضافة</button>
+<h3>بادئ محبب</h3>
+<p>يتميز بسهولة الهضم ويعطي بداية قوية للنمو مع تحسين التحويل الغذائي.</p>
 </div>
 
 <div class="card">
-<h3>علف ناهي (دواجن)</h3>
-<p>23700 جنيه / طن</p>
-<button onclick="add('علف ناهي',23700)">إضافة</button>
+<h3>بادئ سوبر تقوية مناعة</h3>
+<p>مدعم بالفيتامينات والمعادن لتقوية الجهاز المناعي وحماية الطيور من الأمراض.</p>
 </div>
 
 <div class="card">
-<h3>علف بياض</h3>
-<p>25000 جنيه / طن</p>
-<button onclick="add('علف بياض',25000)">إضافة</button>
+<h3>بادئ اقتصادي</h3>
+<p>تركيبة متوازنة بسعر اقتصادي مع الحفاظ على جودة النمو الأساسية.</p>
 </div>
 
 <div class="card">
-<h3>علف تسمين</h3>
-<p>25200 جنيه / طن</p>
-<button onclick="add('علف تسمين',25200)">إضافة</button>
-</div>
-
-<!-- مواشي -->
-<div class="card">
-<h3>علف مواشي تسمين</h3>
-<p>18000 جنيه / طن</p>
-<button onclick="add('علف مواشي تسمين',18000)">إضافة</button>
-</div>
-
-<div class="card">
-<h3>علف مواشي حلاب</h3>
-<p>18500 جنيه / طن</p>
-<button onclick="add('علف مواشي حلاب',18500)">إضافة</button>
-</div>
-
-<!-- أغنام -->
-<div class="card">
-<h3>علف أغنام</h3>
-<p>19000 جنيه / طن</p>
-<button onclick="add('علف أغنام',19000)">إضافة</button>
-</div>
-
-<!-- أرانب -->
-<div class="card">
-<h3>علف أرانب</h3>
-<p>22000 جنيه / طن</p>
-<button onclick="add('علف أرانب',22000)">إضافة</button>
-</div>
-
-<!-- أسماك -->
-<div class="card">
-<h3>علف أسماك</h3>
-<p>26000 جنيه / طن</p>
-<button onclick="add('علف أسماك',26000)">إضافة</button>
+<h3>بادئ عالي الطاقة</h3>
+<p>يزيد من النشاط والنمو السريع للكتاكيت خلال أول مرحلة.</p>
 </div>
 
 </div>
 </div>
 
+<!-- 🐥 نامي -->
 <div class="section container">
+<h2>🐥 أعلاف النمو (Grower)</h2>
 
-<h2>طلبك</h2>
+<div class="grid">
 
-<input id="name" placeholder="الاسم">
-<input id="phone" placeholder="رقم الهاتف">
-<input id="address" placeholder="العنوان">
-
-<select id="payment">
-<option value="الدفع عند الاستلام">الدفع عند الاستلام</option>
-<option value="فودافون كاش">فودافون كاش</option>
-<option value="دفع أونلاين">دفع أونلاين</option>
-</select>
-
-<p id="payInfo"></p>
-
-<div class="invoice" id="invoice"></div>
-
-<h3>الإجمالي: <span id="total">0</span> جنيه</h3>
-
-<button onclick="send()">إرسال الطلب</button>
-
+<div class="card">
+<h3>نامي قياسي</h3>
+<p>مرحلة النمو من 14 إلى 28 يوم ويعمل على زيادة الوزن بشكل متوازن وصحي.</p>
 </div>
 
+<div class="card">
+<h3>نامي محبب</h3>
+<p>يساعد على تحسين الهضم وزيادة الاستفادة من الغذاء.</p>
+</div>
+
+<div class="card">
+<h3>نامي عالي البروتين</h3>
+<p>يدعم بناء العضلات وزيادة الوزن بسرعة خلال مرحلة النمو.</p>
+</div>
+
+<div class="card">
+<h3>نامي تحسين وزن</h3>
+<p>يعمل على تحسين معدل التحويل الغذائي وزيادة الوزن بكفاءة عالية.</p>
+</div>
+
+<div class="card">
+<h3>نامي اقتصادي</h3>
+<p>حل اقتصادي مع الحفاظ على نمو جيد للطيور.</p>
+</div>
+
+</div>
+</div>
+
+<!-- 🐔 ناهي -->
 <div class="section container">
-<h2>تواصل معنا</h2>
-<p>📞 01126699200</p>
-<p>📍 الدقهلية - المنصورة - أول طريق طناح</p>
+<h2>🐔 أعلاف الناهي (Finisher)</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>ناهي قياسي</h3>
+<p>يستخدم قبل التسويق لتحسين جودة اللحم والوزن النهائي.</p>
 </div>
 
-<a class="whatsapp" href="https://wa.me/201126699200">واتساب</a>
+<div class="card">
+<h3>ناهي سريع النمو</h3>
+<p>يساعد على إنهاء دورة التربية بسرعة مع وزن مثالي.</p>
+</div>
+
+<div class="card">
+<h3>ناهي تقليل دهون</h3>
+<p>يقلل نسبة الدهون ويزيد من جودة اللحم.</p>
+</div>
+
+<div class="card">
+<h3>ناهي محبب</h3>
+<p>سهل الهضم ويعطي أداء ثابت في آخر مرحلة.</p>
+</div>
+
+<div class="card">
+<h3>ناهي عالي التحويل الغذائي</h3>
+<p>يحسن الاستفادة من العلف ويزيد الوزن بأقل كمية غذاء.</p>
+</div>
+
+</div>
+</div>
+
+<!-- 🥚 بياض -->
+<div class="section container">
+<h2>🥚 أعلاف البياض</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>بياض إنتاجي</h3>
+<p>مصمم لزيادة إنتاج البيض بشكل مستمر وجودة عالية.</p>
+</div>
+
+<div class="card">
+<h3>بياض عالي الإنتاج</h3>
+<p>يدعم الإنتاج الكثيف مع الحفاظ على صحة الطيور.</p>
+</div>
+
+<div class="card">
+<h3>بياض تقوية قشرة البيض</h3>
+<p>يحسن صلابة وجودة قشرة البيض ويقلل الكسر.</p>
+</div>
+
+<div class="card">
+<h3>بياض مرحلة مبكرة</h3>
+<p>يستخدم في بداية إنتاج البيض لضمان استقرار الإنتاج.</p>
+</div>
+
+<div class="card">
+<h3>بياض مرحلة متقدمة</h3>
+<p>يحافظ على الإنتاج في المراحل المتقدمة من عمر الدجاج.</p>
+</div>
+
+</div>
+</div>
+
+<!-- 🐓 تسمين -->
+<div class="section container">
+<h2>🐓 أعلاف التسمين</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>تسمين عادي</h3>
+<p>زيادة وزن تدريجية مع توازن غذائي جيد.</p>
+</div>
+
+<div class="card">
+<h3>تسمين سريع النمو</h3>
+<p>رفع الوزن في وقت قصير بكفاءة عالية.</p>
+</div>
+
+<div class="card">
+<h3>تسمين عالي الطاقة</h3>
+<p>يزيد النشاط والنمو السريع للطيور.</p>
+</div>
+
+<div class="card">
+<h3>تسمين اقتصادي</h3>
+<p>حل اقتصادي مناسب للمزارع الصغيرة والمتوسطة.</p>
+</div>
+
+<div class="card">
+<h3>تسمين تحسين التحويل الغذائي</h3>
+<p>أفضل استفادة من العلف وزيادة الوزن بأقل كمية.</p>
+</div>
+
+</div>
+</div>
+
+<!-- 💪 إضافات -->
+<div class="section container">
+<h2>💪 إضافات الأعلاف</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>فيتامينات وأملاح معدنية</h3>
+<p>تعوض نقص العناصر الغذائية وتحافظ على صحة الطيور.</p>
+</div>
+
+<div class="card">
+<h3>تقوية مناعة</h3>
+<p>تساعد على مقاومة الأمراض ورفع المناعة الطبيعية.</p>
+</div>
+
+<div class="card">
+<h3>تحسين هضم</h3>
+<p>تزيد من كفاءة الهضم والاستفادة من الغذاء.</p>
+</div>
+
+<div class="card">
+<h3>محفز نمو طبيعي</h3>
+<p>يساعد على تسريع النمو بدون مواد كيميائية ضارة.</p>
+</div>
+
+<div class="card">
+<h3>مضادات سموم</h3>
+<p>تحمي الطيور من السموم الموجودة في الأعلاف.</p>
+</div>
+
+</div>
+</div>
+
+<!-- 🌿 خاصة -->
+<div class="section container">
+<h2>🌿 أعلاف خاصة</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>علف دواجن بلدي</h3>
+<p>مناسب للدواجن البلدي ويعطي طعم طبيعي وجودة عالية.</p>
+</div>
+
+<div class="card">
+<h3>علف أمهات (Breeder)</h3>
+<p>مصمم لإنتاج البيض المخصب وزيادة الخصوبة.</p>
+</div>
+
+<div class="card">
+<h3>علف كتاكيت حديثة الفقس</h3>
+<p>غذاء قوي لبداية حياة صحية للكتاكيت.</p>
+</div>
+
+<div class="card">
+<h3>علف عضوي طبيعي 100%</h3>
+<p>خالي من أي إضافات كيميائية ومناسب للتربية الطبيعية.</p>
+</div>
+
+<div class="card">
+<h3>علف خالي من المضادات الحيوية</h3>
+<p>آمن وصحي ويعتمد على تغذية طبيعية بالكامل.</p>
+</div>
+
+</div>
+</div>
 
 <footer>
-© 2026 شركة القائد للأعلاف  
-<br>
-إدارة محمد عبد النبي  
-<br>
-تصميم : Saif Moha7med
+© 2026 شركة القائد للأعلاف
 </footer>
-
-<script>
-
-let cart=[];
-let total=0;
-
-function add(name,price){
-    cart.push({name,price});
-    total+=price;
-    render();
-}
-
-function render(){
-    let box=document.getElementById("invoice");
-    box.innerHTML="";
-    cart.forEach(i=>{
-        box.innerHTML+=`<p>${i.name} - ${i.price} جنيه</p>`;
-    });
-    document.getElementById("total").innerText=total;
-}
-
-document.getElementById("payment").onchange=function(){
-    let v=this.value;
-    let p=document.getElementById("payInfo");
-
-    if(v==="الدفع عند الاستلام") p.innerText="✔ الدفع عند الاستلام";
-    if(v==="فودافون كاش") p.innerText="📱 حوّل على 01126699200";
-    if(v==="دفع أونلاين") p.innerText="💳 الدفع الإلكتروني قريبًا";
-}
-
-function send(){
-
-    let nameVal=document.getElementById("name").value;
-    let phoneVal=document.getElementById("phone").value;
-    let addressVal=document.getElementById("address").value;
-    let payment=document.getElementById("payment").value;
-
-    let msg=`طلب جديد:%0A`;
-    msg+=`الاسم: ${nameVal}%0A`;
-    msg+=`الهاتف: ${phoneVal}%0A`;
-    msg+=`العنوان: ${addressVal}%0A`;
-    msg+=`الدفع: ${payment}%0A`;
-    msg+=`الإجمالي: ${total} جنيه`;
-
-    let url="https://wa.me/201126699200?text="+encodeURIComponent(msg);
-
-    window.location.href=url;
-}
-
-</script>
 
 </body>
 </html>
