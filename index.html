@@ -41,14 +41,8 @@ nav{
     border-radius:12px;
 }
 
-.section{
-    padding:70px 20px;
-}
-
-.container{
-    width:90%;
-    margin:auto;
-}
+.section{padding:70px 20px;}
+.container{width:90%;margin:auto;}
 
 .grid{
     display:grid;
@@ -121,22 +115,69 @@ footer{
 
 <div class="grid">
 
+<!-- دواجن -->
 <div class="card">
-<h3>علف بادي</h3>
+<h3>علف بادي (دواجن)</h3>
 <p>24000 جنيه / طن</p>
 <button onclick="add('علف بادي',24000)">إضافة</button>
 </div>
 
 <div class="card">
-<h3>علف نامي</h3>
+<h3>علف نامي (دواجن)</h3>
 <p>23800 جنيه / طن</p>
 <button onclick="add('علف نامي',23800)">إضافة</button>
 </div>
 
 <div class="card">
-<h3>علف ناهي</h3>
+<h3>علف ناهي (دواجن)</h3>
 <p>23700 جنيه / طن</p>
 <button onclick="add('علف ناهي',23700)">إضافة</button>
+</div>
+
+<div class="card">
+<h3>علف بياض</h3>
+<p>25000 جنيه / طن</p>
+<button onclick="add('علف بياض',25000)">إضافة</button>
+</div>
+
+<div class="card">
+<h3>علف تسمين</h3>
+<p>25200 جنيه / طن</p>
+<button onclick="add('علف تسمين',25200)">إضافة</button>
+</div>
+
+<!-- مواشي -->
+<div class="card">
+<h3>علف مواشي تسمين</h3>
+<p>18000 جنيه / طن</p>
+<button onclick="add('علف مواشي تسمين',18000)">إضافة</button>
+</div>
+
+<div class="card">
+<h3>علف مواشي حلاب</h3>
+<p>18500 جنيه / طن</p>
+<button onclick="add('علف مواشي حلاب',18500)">إضافة</button>
+</div>
+
+<!-- أغنام -->
+<div class="card">
+<h3>علف أغنام</h3>
+<p>19000 جنيه / طن</p>
+<button onclick="add('علف أغنام',19000)">إضافة</button>
+</div>
+
+<!-- أرانب -->
+<div class="card">
+<h3>علف أرانب</h3>
+<p>22000 جنيه / طن</p>
+<button onclick="add('علف أرانب',22000)">إضافة</button>
+</div>
+
+<!-- أسماك -->
+<div class="card">
+<h3>علف أسماك</h3>
+<p>26000 جنيه / طن</p>
+<button onclick="add('علف أسماك',26000)">إضافة</button>
 </div>
 
 </div>
@@ -211,7 +252,6 @@ document.getElementById("payment").onchange=function(){
     if(v==="دفع أونلاين") p.innerText="💳 الدفع الإلكتروني قريبًا";
 }
 
-/* 🔥 الإصلاح النهائي (مضمون 100%) */
 function send(){
 
     let nameVal=document.getElementById("name").value;
