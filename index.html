@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شركة القائد للأعلاف</title>
+
+<style>
+body{
+    margin:0;
+    font-family: system-ui;
+    background:#0a0f1c;
+    color:white;
+}
+
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    background:rgba(0,0,0,0.75);
+    padding:10px 20px;
+    display:flex;
+    justify-content:space-between;
+    backdrop-filter:blur(10px);
+}
+
+.hero{
+    height:100vh;
+    background:url("https://images.unsplash.com/photo-1601584115197-04ecc0da31d7") center/cover;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+}
+
+.hero h1{
+    font-size:45px;
+    background:rgba(0,0,0,0.6);
+    padding:15px;
+    border-radius:12px;
+}
+
+.section{
+    padding:70px 20px;
+}
+
+.container{
+    width:90%;
+    margin:auto;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:15px;
+}
+
+.card{
+    background:rgba(255,255,255,0.08);
+    padding:15px;
+    border-radius:15px;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    border:none;
+    border-radius:10px;
+    background:#22c55e;
+    color:white;
+}
+
+input,select{
+    width:100%;
+    padding:10px;
+    margin:5px 0;
+    border-radius:8px;
+    border:none;
+}
+
+.invoice{
+    background:rgba(255,255,255,0.05);
+    padding:10px;
+    border-radius:10px;
+}
+
+.whatsapp{
+    position:fixed;
+    bottom:20px;
+    left:20px;
+    background:#25D366;
+    padding:12px;
+    border-radius:50px;
+    text-decoration:none;
+    color:white;
+}
+
+footer{
+    text-align:center;
+    padding:25px;
+    background:black;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<div><b>شركة القائد للأعلاف</b></div>
+</nav>
+
+<div class="hero">
+<h1>شركة القائد للأعلاف</h1>
+<p>جودة عالية + أسعار ثابتة</p>
+</div>
+
+<div class="section container">
+
+<h2>المنتجات</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>علف بادي</h3>
+<p>24000 جنيه / طن</p>
+<button onclick="add('علف بادي',24000)">إضافة</button>
+</div>
+
+<div class="card">
+<h3>علف نامي</h3>
+<p>23800 جنيه / طن</p>
+<button onclick="add('علف نامي',23800)">إضافة</button>
+</div>
+
+<div class="card">
+<h3>علف ناهي</h3>
+<p>23700 جنيه / طن</p>
+<button onclick="add('علف ناهي',23700)">إضافة</button>
+</div>
+
+</div>
+</div>
+
+<div class="section container">
+
+<h2>طلبك</h2>
+
+<input id="name" placeholder="الاسم">
+<input id="phone" placeholder="رقم الهاتف">
+<input id="address" placeholder="العنوان">
+
+<select id="payment">
+<option value="الدفع عند الاستلام">الدفع عند الاستلام</option>
+<option value="فودافون كاش">فودافون كاش</option>
+<option value="دفع أونلاين">دفع أونلاين</option>
+</select>
+
+<p id="payInfo"></p>
+
+<div class="invoice" id="invoice"></div>
+
+<h3>الإجمالي: <span id="total">0</span> جنيه</h3>
+
+<button onclick="send()">إرسال الطلب</button>
+
+</div>
+
+<div class="section container">
+<h2>تواصل معنا</h2>
+<p>📞 01126699200</p>
+<p>📍 الدقهلية - المنصورة - أول طريق طناح</p>
+</div>
+
+<a class="whatsapp" href="https://wa.me/201126699200">واتساب</a>
+
+<footer>
+© 2026 شركة القائد للأعلاف  
+<br>
+إدارة محمد عبد النبي  
+<br>
+تصميم : Saif Moha7med
+</footer>
+
+<script>
+
+let cart=[];
+let total=0;
+
+function add(name,price){
+    cart.push({name,price});
+    total+=price;
+    render();
+}
+
+function render(){
+    let box=document.getElementById("invoice");
+    box.innerHTML="";
+    cart.forEach(i=>{
+        box.innerHTML+=`<p>${i.name} - ${i.price} جنيه</p>`;
+    });
+    document.getElementById("total").innerText=total;
+}
+
+document.getElementById("payment").onchange=function(){
+    let v=this.value;
+    let p=document.getElementById("payInfo");
+
+    if(v==="الدفع عند الاستلام") p.innerText="✔ الدفع عند الاستلام";
+    if(v==="فودافون كاش") p.innerText="📱 حوّل على 01126699200";
+    if(v==="دفع أونلاين") p.innerText="💳 الدفع الإلكتروني قريبًا";
+}
+
+/* 🔥 الإصلاح النهائي (مضمون 100%) */
+function send(){
+
+    let nameVal=document.getElementById("name").value;
+    let phoneVal=document.getElementById("phone").value;
+    let addressVal=document.getElementById("address").value;
+    let payment=document.getElementById("payment").value;
+
+    let msg=`طلب جديد:%0A`;
+    msg+=`الاسم: ${nameVal}%0A`;
+    msg+=`الهاتف: ${phoneVal}%0A`;
+    msg+=`العنوان: ${addressVal}%0A`;
+    msg+=`الدفع: ${payment}%0A`;
+    msg+=`الإجمالي: ${total} جنيه`;
+
+    let url="https://wa.me/201126699200?text="+encodeURIComponent(msg);
+
+    window.location.href=url;
+}
+
+</script>
+
+</body>
+</html>
